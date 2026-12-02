@@ -164,17 +164,41 @@ If a release causes a serious problem, the team will restore the last working ve
 
 # Traceability Links
 
-These tables connect the multiplayer Life Counter Website diagrams to the requirements they represent.
+These tables connect the software artifacts of the multiplayer Life Counter Website to the requirements they represent.
+
+## Use Case Diagram Traceability
+
+| Artifact ID | Use Case | Requirement ID |
+| --- | --- | --- |
+| UC1 | Add Player | FR1, FR5 |
+| UC2 | Remove Player | FR10, NFR24 |
+| UC3 | Edit Player Name | FR2, FR3, FR4 |
+| UC4 | View Life Total | FR7 |
+| UC5 | Add Life Points | FR8, FR9, FR11, FR13, FR14 |
+| UC6 | Subtract Life Points | FR8, FR9, FR11, FR13, FR15 |
+| UC7 | Reset Player | FR24 |
+| UC8 | Reset All | FR21, FR22, FR23, FR25 |
 
 ## Class Diagram Traceability
 
-| Artifact Name | Requirement ID | Connection |
+The six classes represent the conceptual design documented in Assignment 5.
+
+| Class Name | Requirement ID | Connection |
 | --- | --- | --- |
-| Website UI | FR2, FR7, FR8, FR19 | Displays player information, life totals, and input error messages. |
-| Player Management | FR1, FR5, FR6, FR10 | Manages multiple players and maintains a minimum of two players. |
-| Player | FR3, FR4, FR7, FR14, FR15 | Represents individual player information and life adjustments. |
-| Reset Player | FR24 | Resets the selected player's life total to 20. |
-| Reset All | FR21, FR22, FR23, FR25 | Resets all life totals while preserving player names and player count. |
+| WebsiteUI | FR1, FR5, FR10, FR21 | Displays the website and handles user interactions. |
+| LifeCounter | FR8, FR9, FR14, FR15, FR22, FR24, NFR22 | Coordinates life adjustments and reset operations. |
+| PlayerManager | FR1, FR5, FR6, FR10, NFR24 | Manages players and maintains a minimum of two players. |
+| Player | FR2, FR3, FR4, FR7 | Represents individual player information and life totals. |
+| PlayerCard | FR2, FR7, FR11, FR12, FR13, FR19, NFR4 | Displays player information, adjustment fields, and error messages. |
+| InputValidator | FR16, FR17, FR18, FR20, NFR23, NFR25 | Validates adjustment amounts and calculated life totals. |
+
+## Activity Diagram Traceability
+
+| Artifact ID | Artifact Name | Requirement ID |
+| --- | --- | --- |
+| AD1 | Adjust Life Points | FR8, FR9, FR11, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR20, NFR22, NFR23, NFR25 |
+| AD2 | Manage Players | FR1, FR2, FR3, FR4, FR5, FR10, NFR24 |
+| AD3 | Reset Life Totals | FR12, FR21, FR22, FR23, FR24, FR25 |
 
 ## Sequence Diagram Traceability
 
@@ -185,6 +209,7 @@ These tables connect the multiplayer Life Counter Website diagrams to the requir
 | SEQ1 | Reset an individual player | FR24 |
 | SEQ1 | Remove a player while maintaining a minimum of two players | FR10 |
 | SEQ1 | Reset all players | FR21, FR22, FR23, FR25 |
+
 ## State Machine Diagram Traceability
 
 | Artifact ID | Artifact Name | Requirement ID |
@@ -195,4 +220,50 @@ These tables connect the multiplayer Life Counter Website diagrams to the requir
 | STATE1 | Reset life totals to 20 | FR22, FR24 |
 | STATE1 | Remove a player while maintaining a minimum of two players | FR10 |
 
-The updated class, sequence, and state machine diagrams are included in [Multiplayer Life Counter Diagrams](../artifacts/Multiplayer_Life_Counter_Diagrams.pdf).
+## CRC Card Traceability
+
+| CRC Card | Requirement ID |
+| --- | --- |
+| Website UI | FR2, FR7, FR8, FR19 |
+| Player Management | FR1, FR5, FR6, FR10 |
+| Player | FR3, FR4, FR14, FR15 |
+
+## Object Diagram Traceability
+
+| Object Diagram | Requirement ID |
+| --- | --- |
+| WebsiteUI | FR1, FR7 |
+| LifeCounter | FR8, FR14, FR15 |
+| PlayerManager | FR1, FR5, FR10 |
+| Player | FR2, FR7 |
+| PlayerCard | FR7, FR11, FR19 |
+| InputValidator | FR16, FR17, FR18, FR20 |
+
+## Requirements Pending Additional Traceability
+
+The following requirements do not have a direct mapping in the current diagram tables. Their traceability will be completed through implementation review and software testing.
+
+| Requirement ID | Description | Artifact |
+| --- | --- | --- |
+| NFR1, NFR2, NFR3, NFR5 | Button labels, field labels, and error message clarity | TBD |
+| NFR6, NFR7, NFR8, NFR9, NFR10 | Accessibility and disabled button appearance | TBD |
+| NFR11, NFR12, NFR13, NFR14, NFR15 | Response time and operation without page reloads | TBD |
+| NFR16, NFR17, NFR18, NFR19, NFR20 | Browser and screen compatibility | TBD |
+| NFR21 | Accuracy during 20 consecutive life adjustments | TBD |
+
+# Software Artifacts
+
+The following documents support the design and development of the multiplayer Life Counter Website.
+
+| Artifact | Description |
+| --- | --- |
+| [Use Case Diagram](../artifacts/Multiplayer_Use_Case_Diagram.pdf) | Shows how players interact with the website. |
+| [Activity Diagrams](../artifacts/Multiplayer_Activity_Diagrams.pdf) | Shows the workflows for life adjustments, player management, and reset operations. |
+| [Assignment 5 - Class and Object Diagrams](../artifacts/CIS641_Assignment5_Final.pdf) | Contains the six-class design, object diagrams, relationships, preconditions, and postconditions. |
+| [Multiplayer Life Counter Diagrams](../artifacts/Multiplayer_Life_Counter_Diagrams.pdf) | Contains the earlier class diagram, sequence diagram, and state machine diagram. |
+| [CRC Cards](../artifacts/Multiplayer_Life_Counter_CRC_Cards.pdf) | Describes class responsibilities and collaborators. |
+| [Project Proposal](proposal-template.md) | Describes the project goals and scope. |
+| [Initial SRS](software_requirements_specification.md) | Contains the initial software requirements. |
+| [Testing Documentation](../tests/README.md) | Provides information about software testing. |
+
+The Assignment 5 class diagrams represent the expanded conceptual design of the website. Earlier design artifacts are retained as part of the project documentation.
