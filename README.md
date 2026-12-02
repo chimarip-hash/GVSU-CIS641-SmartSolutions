@@ -1,10 +1,13 @@
 # Smart Solutions
 
-Smart Solutions is developing a Life Counter App for Magic: The Gathering. The application allows two or more players to track their life points, add or subtract points, view their current scores, and reset their life totals. Players can be added or removed during a game, with a minimum of two players required. The goal is to make life-point tracking simple and accurate.
+Smart Solutions is developing a Life Counter Website for Magic: The Gathering. The website allows two or more players to track their life points, add or subtract points, view their current life totals, and reset their life totals.
+
+Players can be added or removed during a game, with a minimum of two players required and no fixed maximum. The goal is to make life-point tracking simple and accurate.
 
 ## Team Members and Roles
 
 - [Puja Chimariya](https://github.com/chimarip-hash/CIS641-HW2-Chimariya) — **Developer, UI Designer, Documentation Coordinator, and Repository Manager:** Works on the website and demo, designs the layout, prepares documentation, and manages the team repository.
+
 - [Bryan Nelson](https://github.com/nelsonbr613/CIS641-HW2-Nelson) — **Game Requirements and Features Lead, and Testing Coordinator:** Works on game requirements, explains the game rules and features, and tests the website.
 
 Both members collaborate on the project, contribute according to their assigned roles, review progress together, and discuss improvements.
@@ -13,11 +16,25 @@ Both members collaborate on the project, contribute according to their assigned 
 
 A web browser and an internet connection are needed to open the hosted website. No additional software is required.
 
-## Run Instructions
+## Installation and Running Instructions
 
-Open the Life Counter website:
+### Option 1: Hosted Website
 
-[https://chimarip-hash.github.io/GVSU-CIS641-SmartSolutions/life-counter.html](https://chimarip-hash.github.io/GVSU-CIS641-SmartSolutions/life-counter.html)
+[Open the Life Counter Website](https://chimarip-hash.github.io/GVSU-CIS641-SmartSolutions/life-counter.html)
+
+No installation is needed.
+
+### Option 2: Run Locally
+
+1. Open the project repository on GitHub.
+2. Select the multi-player branch.
+3. Click Code and select Download ZIP.
+4. Extract the downloaded ZIP file.
+5. Open life-counter.html in a web browser.
+
+No additional software or server setup is required.
+
+## How to Use the Website
 
 1. Enter a name for each player.
 2. All players start with 20 life points.
@@ -25,9 +42,20 @@ Open the Life Counter website:
 4. Click **Remove Player** to remove a player. At least two players must remain.
 5. Enter a positive whole number, such as 1 or 5.
 6. Click **Add** or **Subtract** to change the selected player's life total.
-7. Click **Reset** on a player's card to return that player's life total to 20.
-8. Click **Reset All** to return every player's life total to 20. Player names stay the same.
-
-No installation is needed. The website runs in a web browser on a computer or phone.
+7. Click **Reset Player** to return the selected player's life total to 20.
+8. Click **Reset All** to return every player's life total to 20. Player names and the number of players stay the same.
 
 Refreshing or closing the page clears the current game.
+
+## Project Documentation
+
+- [Project Proposal](docs/proposal-template.md)
+- [Initial Software Requirements Specification](docs/software_requirements_specification.md)
+- [Final Software Requirements Specification](docs/software_requirements_specification_final.md)
+- [Design Artifacts](artifacts/README.md)
+- [Testing Documentation](tests/README.md)
+- [Meeting Minutes](meetings/)
+
+## Development Status
+
+The multiplayer version is currently available on the multi-player branch. The hosted website will be updated after final testing and merging the multiplayer version into the main branch.
