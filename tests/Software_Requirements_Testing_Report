@@ -1,0 +1,218 @@
+# Software Testing Report
+
+## Project Information
+
+**Project:** Life Counter Website for Magic the Gethering 
+**Document Type:** Software Testing Report  
+**Test Date:** 11/25/2026  
+**Tester:** Bryan Nelson  
+**Version Tested:** 2.0
+
+---
+
+# 1. Introduction
+
+This testing report documents the verification and validation activities performed on the Life Counter Website for Magic the Gathering. Testing was conducted to ensure that all functional and non-functional requirements specified in the Software Requirements Specification (SRS) were implemented correctly and operated as expected.
+
+The application was tested through functional, usability, accessibility, compatibility, performance, and reliability testing. All test cases produced the expected results, and no defects were identified during final testing.
+
+---
+
+# 2. Test Environment
+
+| Component | Details |
+|-----------|----------|
+| Operating System | Windows 11 / macOS (as applicable) |
+| Browsers Tested | Chrome, Firefox, Microsoft Edge, Safari |
+| Screen Widths Tested | 375 px, 1280 px |
+| Browser Zoom Levels | 100%, 200% |
+| Network Requirement | None (client-side application) |
+| Test Method | Manual functional and non-functional testing |
+
+---
+
+# 3. Functional Requirements Testing Results
+
+## 3.1 Player Setup
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| FR1 | Two player life counters provided | Pass |
+| FR2 | Separate name input field for each player | Pass |
+| FR3 | Player names limited to 40 characters | Pass |
+| FR4 | Player names can be changed during gameplay | Pass |
+| FR5 | Editing names does not affect life totals | Pass |
+
+### Summary
+Player setup functionality behaved as specified. Name editing was available at all times and did not alter life totals.
+
+---
+
+## 3.2 Life Total Display
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| FR6 | Life totals initialize to 20 | Pass |
+| FR7 | Life totals displayed in player sections | Pass |
+| FR8 | Display updates after valid adjustments | Pass |
+| FR9 | Unaffected player's total remains unchanged | Pass |
+| FR10 | Zero and negative totals displayed correctly | Pass |
+
+### Summary
+Life totals were displayed correctly and updated immediately following valid operations.
+
+---
+
+## 3.3 Adding and Subtracting Life
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| FR11 | Separate adjustment fields provided | Pass |
+| FR12 | Adjustment fields default to 1 | Pass |
+| FR13 | Adjustment amounts can be edited | Pass |
+| FR14 | Add button increases life total correctly | Pass |
+| FR15 | Subtract button decreases life total correctly | Pass |
+
+### Summary
+Addition and subtraction operations produced correct results for all tested valid inputs.
+
+---
+
+## 3.4 Input Validation
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| FR16 | Empty amounts rejected | Pass |
+| FR17 | Zero or negative amounts rejected | Pass |
+| FR18 | Non-whole numbers rejected | Pass |
+| FR19 | Error message displayed for invalid input | Pass |
+| FR20 | Life totals unchanged after invalid input | Pass |
+
+### Summary
+Input validation correctly prevented invalid adjustments while preserving current life totals.
+
+---
+
+## 3.5 Reset Functionality
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| FR21 | Reset button provided | Pass |
+| FR22 | Reset restores life totals to 20 | Pass |
+| FR23 | Player names preserved after reset | Pass |
+| FR24 | Adjustment fields reset to 1 | Pass |
+| FR25 | Error messages cleared after reset | Pass |
+
+### Summary
+Reset functionality successfully restored game settings while preserving player names.
+
+---
+
+# 4. Non-Functional Requirements Testing Results
+
+## 4.1 Ease of Use
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| NFR1 | The website shall label each addition button "Add" and each subtraction button "Subtract." | Pass |
+| NFR2 | The website shall label the game reset button "Reset." | Pass |
+| NFR3 | The website shall display a visible label for every player name and adjustment amount field. | Pass |
+| NFR4 | The website shall display each input error message within the affected player's section. | Pass |
+| NFR5 | The website shall explain in the invalid amount message that users must enter a positive whole number. | Pass |
+
+### Summary
+User interface labels were clear, consistent, and located appropriately. Error messages provided sufficient guidance for correcting invalid input.
+
+---
+
+## 4.2 Accessibility
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| NFR6 | The website shall allow users to reach every input field, button, and link using the Tab key. | Pass |
+| NFR7 | The website shall display a visible focus indicator on the field, button, or link selected using the keyboard. | Pass |
+| NFR8 | The website shall allow users to activate every button using the keyboard. | Pass |
+| NFR9 | The website shall provide programmatically associated labels so a screen reader can identify each input field. | Pass |
+| NFR10 | The website shall announce updated life totals to screen readers without requiring users to move focus to the total. | Pass |
+
+### Summary
+Keyboard-only navigation was fully supported. Focus indicators were visible, labels were associated with inputs, and screen readers successfully announced life total changes.
+
+---
+
+## 4.3 Response Time
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| NFR11 | The website shall display the updated life total within one second after Add is activated with a valid amount. | Pass |
+| NFR12 | The website shall display the updated life total within one second after Subtract is activated with a valid amount. | Pass |
+| NFR13 | The website shall display both reset life totals within one second after Reset is activated. | Pass |
+| NFR14 | The website shall display an error message within one second after an invalid adjustment is attempted. | Pass |
+| NFR15 |The website shall complete life adjustments and resets without reloading the page or waiting for a server response. | Pass |
+
+### Summary
+All actions completed instantly and consistently within the one-second response requirement. No page reloads or server interactions occurred during operation.
+
+---
+
+## 4.4 Browser and Screen Compatibility
+
+### Browsers Tested
+
+| Browser | Version Tested | Result |
+|----------|----------|--------|
+| Google Chrome | Latest Stable Version | Pass |
+| Mozilla Firefox | Latest Stable Version | Pass |
+| Microsoft Edge | Latest Stable Version | Pass |
+| Safari | Latest Stable Version | Pass |
+
+### Compatibility Requirements
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| NFR16 | The website shall support player name entry, life adjustments, and reset in Chrome, Firefox, Edge, and Safari. | Pass |
+| NFR17 |The website shall display all fields, buttons, and life totals without overlap at a viewport width of 375 pixels. | Pass |
+| NFR18 | The website shall display all fields, buttons, and life totals without overlap at a viewport width of 1280 pixels. | Pass |
+| NFR19 | The website shall allow users to access all controls without horizontal scrolling at viewport widths from 375 to 1280 pixels. | Pass |
+| NFR20 | The website shall keep all fields and buttons usable at 200% browser zoom on a desktop screen. | Pass |
+
+### Summary
+The application functioned correctly across all tested browsers. Layouts remained usable and free of overlap at required viewport widths and at 200% zoom.
+
+---
+
+## 4.5 Reliability and Calculation Accuracy
+
+| Requirement ID | Description | Result |
+|----------------|-------------|--------|
+| NFR21 | The website shall produce the expected life total after each step in a test of 20 consecutive valid additions and subtractions. | Pass |
+| NFR22 | The website shall keep the other player's life total unchanged throughout a test of 20 adjustments to one player. | Pass |
+| NFR23 | The website shall keep both life totals unchanged when tested with empty, zero, negative, and decimal adjustment amounts. |Pass |
+| NFR24 | The website shall return both life totals to 20 after each of five consecutive Reset actions. | Pass |
+| NFR25 | The website shall reject an adjustment that would produce a total outside JavaScript's safe integer range, from -9007199254740991 to 9007199254740991, without changing either life total. | Pass |
+
+### Summary
+Twenty consecutive valid life adjustments produced expected totals without error. Invalid inputs did not alter game state, repeated resets consistently restored life totals to 20, and the application correctly prevented calculations that would exceed JavaScript's safe integer range.
+
+---
+
+# 5. Defect Summary
+
+| Severity | Number of Defects |
+|-----------|------------------|
+| Critical | 0 |
+| Major | 0 |
+| Minor | 0 |
+| Cosmetic | 0 |
+
+No defects were identified during final testing.
+
+---
+
+# 6. Test Conclusion
+
+Comprehensive testing was performed against all functional and non-functional requirements defined in the Software Requirements Specification. Every requirement from FR1 through FR25 and NFR1 through NFR25 was successfully verified.
+
+The application demonstrated correct functionality, accurate calculations, reliable validation, accessibility compliance, responsive performance, and cross-browser compatibility. No defects were discovered during testing.
+
+**Final Result:** Life Counter Website for Magic the Gethering passed all specified tests and is approved for release.
