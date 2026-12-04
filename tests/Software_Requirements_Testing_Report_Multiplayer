@@ -170,10 +170,10 @@ All life adjustments, player management operations, and reset actions completed 
 
 | Browser | Result |
 |----------|--------|
-| Google Chrome | Pass |
-| Mozilla Firefox | Pass |
-| Microsoft Edge | Pass |
-| Safari | Pass |
+| Google Chrome version 159.0.8154.58 (Windows/MAC) 159.0.8154.57 (Android) | Pass |
+| Mozilla Firefox Version 161.0.1 (64-bit) | Pass |
+| Microsoft Edge version 158.0.4370.61 (Official build) (64-bit) | Pass |
+| Safari version 27.0 | Pass |
 
 ### Compatibility Requirements
 
