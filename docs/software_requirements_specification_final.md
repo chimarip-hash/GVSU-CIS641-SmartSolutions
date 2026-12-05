@@ -239,17 +239,29 @@ The six classes represent the conceptual design documented in Assignment 5.
 | PlayerCard | FR7, FR11, FR19 |
 | InputValidator | FR16, FR17, FR18, FR20 |
 
-## Requirements Pending Additional Traceability
+## Software Testing Traceability
 
-The following requirements do not have a direct mapping in the current diagram tables. Their traceability will be completed through implementation review and software testing.
+The following table connects the software requirements
+to the completed software testing report.
 
-| Requirement ID | Description | Artifact |
+| Requirement ID | Testing Category | Result |
 | --- | --- | --- |
-| NFR1, NFR2, NFR3, NFR5 | Button labels, field labels, and error message clarity | TBD |
-| NFR6, NFR7, NFR8, NFR9, NFR10 | Accessibility and disabled button appearance | TBD |
-| NFR11, NFR12, NFR13, NFR14, NFR15 | Response time and operation without page reloads | TBD |
-| NFR16, NFR17, NFR18, NFR19, NFR20 | Browser and screen compatibility | TBD |
-| NFR21 | Accuracy during 20 consecutive life adjustments | TBD |
+| FR1–FR5 | Player Setup and Management | Pass |
+| FR6–FR10 | Life Total Display and Player Removal | Pass |
+| FR11–FR15 | Adding and Subtracting Life | Pass |
+| FR16–FR20 | Input Validation | Pass |
+| FR21–FR25 | Resetting the Game | Pass |
+| NFR1–NFR5 | Ease of Use | Pass |
+| NFR6–NFR10 | Accessibility | Pass |
+| NFR11–NFR15 | Response Time | Pass |
+| NFR16–NFR20 | Browser and Screen Compatibility | Pass |
+| NFR21–NFR25 | Reliability and Calculation Accuracy | Pass |
+
+According to the testing report, all 25 functional
+requirements and 25 non-functional requirements passed.
+No defects were reported.
+
+[View Software Testing Report](../tests/Software_Requirements_Testing_Report_Multiplayer.md)
 
 # Software Artifacts
 
@@ -265,5 +277,6 @@ The following documents support the design and development of the multiplayer Li
 | [Project Proposal](proposal-template.md) | Describes the project goals and scope. |
 | [Initial SRS](software_requirements_specification.md) | Contains the initial software requirements. |
 | [Testing Documentation](../tests/README.md) | Provides information about software testing. |
+| [Software Testing Report](../tests/Software_Requirements_Testing_Report_Multiplayer.md) | Documents the testing results for all 50 software requirements, browser versions, and defect summary. |
 
 The Assignment 5 class diagrams represent the expanded conceptual design of the website. Earlier design artifacts are retained as part of the project documentation.
