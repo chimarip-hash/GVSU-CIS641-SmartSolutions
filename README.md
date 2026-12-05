@@ -27,7 +27,7 @@ No installation is needed.
 ### Option 2: Run Locally
 
 1. Open the project repository on GitHub.
-2. Select the multi-player branch.
+2. Select the main branch.
 3. Click Code and select Download ZIP.
 4. Extract the downloaded ZIP file.
 5. Open life-counter.html in a web browser.
@@ -54,8 +54,14 @@ Refreshing or closing the page clears the current game.
 - [Final Software Requirements Specification](docs/software_requirements_specification_final.md)
 - [Design Artifacts](artifacts/README.md)
 - [Testing Documentation](tests/README.md)
+- [Software Testing Report](tests/Software_Requirements_Testing_Report_Multiplayer.md)
 - [Meeting Minutes](meetings/)
 
 ## Development Status
 
-The multiplayer version is currently available on the multi-player branch. The hosted website will be updated after final testing and merging the multiplayer version into the main branch.
+The multiplayer Life Counter Website has been developed
+and tested. According to the testing report, all 25
+functional requirements and 25 non-functional
+requirements passed, with no reported defects.
+
+The project is ready for final team review and deployment.
