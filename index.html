@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -63,42 +63,60 @@
     <a href="#overview">Project Overview</a>
     <a href="#team">Our Team</a>
     <a href="#documents">Project Documents</a>
-      <a href="life-counter.html">Open Life Counter</a>
+    <a href="life-counter.html">Open Life Counter</a>
   </nav>
 
   <main>
     <section id="overview">
       <h2>Project Overview</h2>
       <p>
-        We are developing a website to help two Magic: The Gathering
-        players keep track of their life totals. Each player starts
-        with 20 life points. Users can enter player names, add or
-        subtract an amount of life, and reset both totals for a new game.
+        We are developing a website to help two or more Magic: The Gathering
+        players keep track of their life totals. Each player starts with
+        20 life points. Users can enter player names, add or subtract
+        life points, add or remove players, and reset individual or
+        all players' life totals.
+      </p>
+      <p>
+        The website starts with two players and allows additional
+        players to be added without a fixed maximum. At least two
+        players must remain during a game.
       </p>
       <p>
         Our goal is to provide a simple way to track life totals
-        instead of using paper or dice. We plan to use HTML for the
-        page structure, CSS for the layout, and JavaScript for the
+        instead of using paper or dice. We use HTML for the page
+        structure, CSS for the layout, and JavaScript for the
         life counter functions.
       </p>
+
+      <h3>Main Features</h3>
+      <ul>
+        <li>Support for two or more players</li>
+        <li>Individual player names and life totals</li>
+        <li>Add and remove players</li>
+        <li>Add and subtract life points</li>
+        <li>Input validation and error messages</li>
+        <li>Reset Player and Reset All</li>
+        <li>Responsive layout for computers and mobile devices</li>
+      </ul>
+
       <h3>Current Progress</h3>
-      <p>
-        We have completed the project proposal, CRC card, class diagram,
-        sequence diagram, state machine diagram, and final Software
-        Requirements Specification (SRS). The two-player Life Counter
-        website is working: players can enter names, add or subtract
-        life, and reset the game. We are now testing the website on
-        different browsers and devices and preparing our final documents.
-      </p>
+<p>
+  We have completed the multiplayer Life Counter Website
+  and updated the project requirements and design documents.
+  According to our testing report, all 50 software
+  requirements passed, with no reported defects.
+  The project is ready for final review and submission.
+</p>
     </section>
 
     <section id="team">
       <h2>Our Team</h2>
+
       <h3>Puja Chimariya</h3>
       <p>
-  Puja works on website development, the demo, and the layout.
-  She also prepares documentation and manages the team repository.
-</p>
+        Puja works on website development, the demo, and the layout.
+        She also prepares documentation and manages the team repository.
+      </p>
       <p>
         <a href="https://chimarip-hash.github.io/CIS641-HW2-Chimariya/">
           Puja’s Personal Website
@@ -107,9 +125,9 @@
 
       <h3>Bryan Nelson</h3>
       <p>
-  Bryan works on website development, provides the game requirements
-  and feature ideas, and tests the website's behavior.
-</p>
+        Bryan works on website development, provides the game requirements
+        and feature ideas, and tests the website's behavior.
+      </p>
       <p>
         We review our work together, share ideas, and discuss changes
         during team meetings.
@@ -118,10 +136,17 @@
 
     <section id="documents">
       <h2>Project Documents</h2>
+
+      <h3>Project Information</h3>
       <ul>
         <li>
           <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions">
             Team GitHub Repository
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/blob/main/README.md">
+            Project README and Running Instructions
           </a>
         </li>
         <li>
@@ -130,21 +155,68 @@
           </a>
         </li>
         <li>
-          <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/tree/main/meetings">
-            Team Meeting Notes
+          <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/blob/main/docs/software_requirements_specification.md">
+            Initial Software Requirements Specification
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/blob/main/docs/software_requirements_specification_final.md">
+            Final Software Requirements Specification
+          </a>
+        </li>
+      </ul>
+
+      <h3>Design Artifacts</h3>
+      <ul>
+        <li>
+          <a href="artifacts/Multiplayer_Use_Case_Diagram.pdf">
+            Multiplayer Use Case Diagram
+          </a>
+        </li>
+        <li>
+          <a href="artifacts/Multiplayer_Activity_Diagrams.pdf">
+            Multiplayer Activity Diagrams
+          </a>
+        </li>
+        <li>
+          <a href="artifacts/CIS641_Assignment5_Final.pdf">
+            Assignment 5 - Class and Object Diagrams
+          </a>
+        </li>
+        <li>
+          <a href="artifacts/Multiplayer_Life_Counter_Diagrams.pdf">
+            Earlier Class, Sequence, and State Machine Diagrams
+          </a>
+        </li>
+        <li>
+          <a href="artifacts/Multiplayer_Life_Counter_CRC_Cards.pdf">
+            Multiplayer Life Counter CRC Cards
           </a>
         </li>
         <li>
           <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/tree/main/artifacts">
-            Project Artifacts
+            All Project Artifacts
           </a>
         </li>
       </ul>
-      <p>
-  <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/blob/main/docs/software_requirements_specification.md">
-    Software Requirements Specification (SRS)
+
+      <h3>Testing and Team Meetings</h3>
+      <ul>
+        <li>
+          <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/tree/main/tests">
+            Testing Documentation
+          </a>
+        </li> <li>
+  <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/blob/main/tests/Software_Requirements_Testing_Report_Multiplayer.md">
+    Software Testing Report
   </a>
-</p>
+</li>
+        <li>
+          <a href="https://github.com/chimarip-hash/GVSU-CIS641-SmartSolutions/tree/main/meetings">
+            Team Meeting Notes
+          </a>
+        </li>
+      </ul>
     </section>
   </main>
 

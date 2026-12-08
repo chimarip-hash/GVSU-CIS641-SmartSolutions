@@ -84,6 +84,11 @@
     .buttons button { flex: 1; }
 
     button:hover { background: #3d3058; }
+    button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
 
     button:focus-visible, input:focus-visible {
       outline: 3px solid #9876d0;
@@ -107,9 +112,11 @@
   <main>
     <h1>Life Counter</h1>
     <p class="intro">
-      Magic: The Gathering — two players, starting at 20 life.
+     Magic: The Gathering — two or more players, each starting at 20 life.
     </p>
-
+<div class="reset-area">
+  <button id="add-player" type="button">Add Player</button>
+</div>
         <div id="players" class="players">
       <section class="player" aria-labelledby="heading1">
         <h2 id="heading1">Player 1</h2>
@@ -136,6 +143,8 @@
         </div>
 
         <p id="error1" class="error" role="alert"></p>
+        <button type="button" data-reset-player>Reset Player</button>
+        <button type="button" data-remove>Remove Player</button>
       </section>
 
       <section class="player" aria-labelledby="heading2">
@@ -163,13 +172,16 @@
         </div>
 
         <p id="error2" class="error" role="alert"></p>
+       <button type="button" data-reset-player>Reset Player</button>
+        <button type="button" data-remove>Remove Player</button>
       </section>
     </div>
 
     <div class="reset-area">
-      <button id="reset" type="button">Reset</button>
-      <p>Reset returns both life totals to 20 and keeps player names.</p>
-      <p>Refreshing or closing this page clears the current game.</p>
+      <button id="reset" type="button">Reset All</button>
+      <p>Reset All returns every player's life total to 20 and keeps player names.</p>
+
+    <p>Refreshing or closing this page clears the current game.</p>
       <a href="./">Back to our team website</a>
     </div>
   </main>
@@ -212,13 +224,143 @@
     });
 
     document.getElementById("reset").addEventListener("click", function() {
-      [1, 2].forEach(function(player) {
+     Object.keys(life).forEach(function(player) {
+  
         life[player] = 20;
         document.getElementById("life" + player).textContent = "20";
         document.getElementById("amount" + player).value = "1";
         document.getElementById("error" + player).textContent = "";
       });
     });
+    
+let nextPlayer = 3;
+    
+function updateRemoveButtons() {
+  const cards = document.querySelectorAll("#players .player");
+  const onlyTwoPlayers = cards.length <= 2;
+
+  cards.forEach(function(card) {
+    card.querySelector("[data-remove]").disabled = onlyTwoPlayers;
+  });
+}
+
+
+document.getElementById("add-player").addEventListener("click", function() {
+  const player = nextPlayer;
+  nextPlayer++;
+
+  life[player] = 20;
+
+  const card = document.querySelector(".player").cloneNode(true);
+
+  card.setAttribute("aria-labelledby", "heading" + player);
+  card.querySelector("h2").id = "heading" + player;
+  card.querySelector("h2").textContent = "Player " + player;
+
+  const name = card.querySelector('input[type="text"]');
+  name.id = "name" + player;
+  name.value = "";
+  name.placeholder = "Player " + player;
+  card.querySelector('label[for^="name"]').htmlFor = name.id;
+
+  const total = card.querySelector(".life");
+  total.id = "life" + player;
+  total.textContent = "20";
+
+  const amount = card.querySelector('input[type="number"]');
+  amount.id = "amount" + player;
+  amount.value = "1";
+  amount.setAttribute("aria-describedby", "error" + player);
+  card.querySelector('label[for^="amount"]').htmlFor = amount.id;
+
+  card.querySelectorAll("[data-player]").forEach(function(button) {
+    button.dataset.player = player;
+  });
+
+  const error = card.querySelector(".error");
+  error.id = "error" + player;
+  error.textContent = "";
+
+  document.getElementById("players").appendChild(card);
+updateRemoveButtons();
+});
+
+document.getElementById("players").addEventListener("click", function(event) {
+  const button = event.target.closest("[data-remove]");
+  if (!button) return;
+
+  const playersBox = document.getElementById("players");
+
+  if (playersBox.children.length <= 2) {
+    return;
+  }
+
+  const card = button.closest(".player");
+  const player = Number(card.querySelector("[data-player]").dataset.player);
+
+  delete life[player];
+  card.remove();
+  
+  const remainingCards = playersBox.querySelectorAll(".player");
+  const updatedLife = {};
+
+  remainingCards.forEach(function(card, index) {
+    const oldPlayer = Number(
+      card.querySelector("[data-player]").dataset.player
+    );
+    const newPlayer = index + 1;
+
+    updatedLife[newPlayer] = life[oldPlayer];
+
+    card.querySelector("h2").textContent = "Player " + newPlayer;
+    card.querySelector("h2").id = "heading" + newPlayer;
+    card.setAttribute("aria-labelledby", "heading" + newPlayer);
+
+    const name = card.querySelector('input[type="text"]');
+    name.id = "name" + newPlayer;
+    name.placeholder = "Player " + newPlayer;
+    card.querySelector('label[for^="name"]').htmlFor = name.id;
+
+    card.querySelector(".life").id = "life" + newPlayer;
+
+    const amount = card.querySelector('input[type="number"]');
+    amount.id = "amount" + newPlayer;
+    amount.setAttribute("aria-describedby", "error" + newPlayer);
+    card.querySelector('label[for^="amount"]').htmlFor = amount.id;
+
+    const error = card.querySelector(".error");
+    error.id = "error" + newPlayer;
+
+    card.querySelectorAll("[data-player]").forEach(function(button) {
+      button.dataset.player = newPlayer;
+    });
+  });
+
+  Object.keys(life).forEach(function(key) {
+    delete life[key];
+  });
+
+  Object.assign(life, updatedLife);
+nextPlayer = remainingCards.length + 1;
+updateRemoveButtons();
+
+});
+document.getElementById("players").addEventListener("click", function(event) {
+  const button = event.target.closest("[data-reset-player]");
+  if (!button) return;
+
+  const card = button.closest(".player");
+  const player = Number(
+    card.querySelector("[data-player]").dataset.player
+  );
+
+  life[player] = 20;
+  document.getElementById("life" + player).textContent = "20";
+  document.getElementById("amount" + player).value = "1";
+  document.getElementById("error" + player).textContent = "";
+});
+    updateRemoveButtons();
+
   </script>
 </body>
 </html>
