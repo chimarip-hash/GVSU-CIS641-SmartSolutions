@@ -1,6 +1,7 @@
+
 # Smart Solutions
 
-Smart Solutions is developing a Life Counter Website for Magic: The Gathering. The website allows two or more players to track their life points, add or subtract points, view their current life totals, and reset their life totals.
+Smart Solutions has developed a Life Counter Website for Magic: The Gathering. The website allows two or more players to track their life points, add or subtract points, view their current life totals, and reset their life totals.
 
 Players can be added or removed during a game, with a minimum of two players required and no fixed maximum. The goal is to make life-point tracking simple and accurate.
 
@@ -8,7 +9,7 @@ Players can be added or removed during a game, with a minimum of two players req
 
 - [Puja Chimariya](https://github.com/chimarip-hash/CIS641-HW2-Chimariya) — **Developer, UI Designer, Documentation Coordinator, and Repository Manager:** Works on the website and demo, designs the layout, prepares documentation, and manages the team repository.
 
-- [Bryan Nelson](https://github.com/nelsonbr613/CIS641-HW2-Nelson) — **Game Requirements and Features Lead, and Testing Coordinator:** Works on game requirements, explains the game rules and features, and tests the website.
+- [Bryan Nelson](https://github.com/nelsonbr613/CIS641-HW2-Nelson) — **Developer, Game Requirements and Features Lead, and Testing Coordinator:** Works on website development, explains the game rules and features, and tests the website.
 
 Both members collaborate on the project, contribute according to their assigned roles, review progress together, and discuss improvements.
 
@@ -49,19 +50,18 @@ Refreshing or closing the page clears the current game.
 
 ## Project Documentation
 
+- [Documentation Overview](docs/README.md)
 - [Project Proposal](docs/proposal-template.md)
 - [Initial Software Requirements Specification](docs/software_requirements_specification.md)
 - [Final Software Requirements Specification](docs/software_requirements_specification_final.md)
 - [Design Artifacts](artifacts/README.md)
+- [Source Code](src/README.md)
 - [Testing Documentation](tests/README.md)
 - [Software Testing Report](tests/Software_Requirements_Testing_Report_Multiplayer.md)
 - [Meeting Minutes](meetings/)
 
 ## Development Status
 
-The multiplayer Life Counter Website has been developed
-and tested. According to the testing report, all 25
-functional requirements and 25 non-functional
-requirements passed, with no reported defects.
+The multiplayer Life Counter Website has been developed and tested. According to the testing report, all 25 functional requirements and 25 non-functional requirements passed, with no reported defects.
 
-The project is ready for final team review and deployment.
+The project has received team approval to proceed with final deployment and submission.
